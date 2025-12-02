@@ -8,6 +8,7 @@ import org.junit.Test;
 
 import sorting.AbstractSorting;
 import sorting.linearSorting.CountingSort;
+import sorting.linearSorting.ExtendedCountingSort;
 
 public class StudentSortingTest {
 
@@ -16,6 +17,12 @@ public class StudentSortingTest {
 	private Integer[] vetorVazio = {};
 	private Integer[] vetorValoresRepetidos;
 	private Integer[] vetorValoresIguais;
+
+	// Meus Testes
+
+	private Integer[] vetorValoresNegativos;
+	private Integer[] vetorComUmElemento;
+	private Integer[] vetorInversamenteOrdenado;
 
 	public AbstractSorting<Integer> implementation;
 
@@ -28,6 +35,10 @@ public class StudentSortingTest {
 		populaVetorRepetido(new Integer[] { 4, 9, 3, 4, 0, 5, 1, 4 });
 		populaVetorIgual(new Integer[] { 6, 6, 6, 6, 6, 6 });
 
+		populaVetorValoresNegativos(new Integer[] {-5, -1, -3, -9, -4, -7, -2});
+		populaVetorComUmElemento(new Integer[]{1});
+		populaVetorInversamenteOrdenado(new Integer[]{8 ,7 ,6 ,5 ,4 ,3 ,2 ,1});
+
 		getImplementation();
 	}
 
@@ -39,7 +50,8 @@ public class StudentSortingTest {
 	private void getImplementation() {
 		// TODO O aluno deve instanciar sua implementação abaixo ao invés de
 		// null
-		this.implementation = new CountingSort();
+		//this.implementation = new CountingSort();
+		this.implementation = new ExtendedCountingSort();
 	}
 
 	public void populaVetorTamanhoPar(Integer[] arrayPadrao) {
@@ -60,6 +72,18 @@ public class StudentSortingTest {
 				.copyOf(arrayPadrao, arrayPadrao.length);
 	}
 
+	public void populaVetorValoresNegativos(Integer[] arrayPadrao){
+		this.vetorValoresNegativos = Arrays.copyOf(arrayPadrao, arrayPadrao.length);
+	}
+
+	public void populaVetorComUmElemento(Integer[] arrayPadrao){
+		this.vetorComUmElemento = Arrays.copyOf(arrayPadrao, arrayPadrao.length);
+	}
+
+	public void populaVetorInversamenteOrdenado(Integer[] arrayPadrao){
+		this.vetorInversamenteOrdenado = Arrays.copyOf(arrayPadrao, arrayPadrao.length);
+	}
+
 	// FIM DOS METODOS AUXILIARES DA INICIALIZAÇÃO
 
 	// MÉTODOS DE TESTE
@@ -71,6 +95,16 @@ public class StudentSortingTest {
 		}
 		implementation.sort(array);
 		Arrays.sort(copy1);
+		Assert.assertArrayEquals(copy1, array);
+	}
+
+	public void genericTest(Integer[] array, int leftIndex, int rightIndex){
+		Integer[] copy1 = {};
+		if(array.length > 0){
+			copy1 = Arrays.copyOf(array, array.length);
+		}
+		implementation.sort(array, leftIndex, rightIndex);
+		Arrays.sort(copy1, leftIndex, rightIndex + 1);
 		Assert.assertArrayEquals(copy1, array);
 	}
 
@@ -99,6 +133,21 @@ public class StudentSortingTest {
 		genericTest(vetorValoresRepetidos);
 	}
 
+	/*@Test
+	public void testSort06() {
+		genericTest(vetorValoresNegativos);
+	}
+*/
+	@Test
+	public void testSort07() {
+		genericTest(vetorComUmElemento);
+	}
+
+	@Test
+	public void testSort08() {
+		genericTest(vetorInversamenteOrdenado);
+	}
+
 	// MÉTODOS QUE OS ALUNOS PODEM CRIAR
 	/**
 	 * O ALUNO PODE IMPLEMENTAR METODOS DE ORDENAÇÃO TESTANDO O SORT COM TRES
@@ -106,4 +155,45 @@ public class StudentSortingTest {
 	 * SEGUIR A ESTRUTURA DOS MÉTODOS DE TESTE ACIMA DESCRITOS, ORDENANDO APENAS
 	 * UMA PARTE DO ARRAY.
 	 */
+
+	@Test
+	 public void testSort01ComIntervalos(){
+		genericTest(vetorTamPar, 2, 7);
+	 }
+
+	 @Test
+	 public void testSort02ComIntervalos(){
+		genericTest(vetorTamImpar, 3, 5);
+	 }
+
+	 @Test
+	 public void testSort03ComIntervalos(){
+		genericTest(vetorVazio, 0, -1);
+	 }
+
+
+	 @Test
+	 public void testSort04ComIntervalos(){
+		genericTest(vetorValoresIguais, 1, 4);
+	 }
+
+	 @Test
+	 public void testSort05ComIntervalos(){
+		genericTest(vetorValoresRepetidos, 0, 2);
+	 }
+
+	/*  @Test
+	 public void testSort06ComIntervalos(){
+		genericTest(vetorValoresNegativos, 5, 6);
+	 }
+*/
+	 @Test
+	 public void testSort07ComIntervalos(){
+		genericTest(vetorComUmElemento, 0, 0);
+
+	}
+	 @Test
+	 public void testSort08ComIntervalos(){
+		genericTest(vetorInversamenteOrdenado, 3, 6);
+	 }
 }
